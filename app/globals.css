@@ -24,3 +24,69 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 1. SCROLLBAR UTILITIES */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. THE "UNBREAKABLE" ENGINE (GPU Accelerated) */
+/* Adding 'will-change' and 'backface-visibility' ensures 
+   animations don't freeze during Next.js route changes. */
+
+.animate-scroll-up, 
+.animate-scroll-down, 
+.animate-marquee, 
+.animate-marquee-slow {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* 3. VERTICAL ANIMATIONS (Hero) */
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes scroll-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.animate-scroll-up {
+  animation: scroll-up 40s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scroll-down 45s linear infinite;
+}
+
+/* 4. HORIZONTAL ANIMATIONS (Logos/Reviews) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 60s linear infinite;
+}
+
+/* 5. INTERACTIVE PAUSE (Optional) */
+/* Add this class to your scrollers so they stop 
+   when a user wants to read a specific review */
+.pause-on-hover:hover {
+  animation-play-state: paused;
+}
